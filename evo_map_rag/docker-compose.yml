@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  evo-map-rag:
+    build: .
+    environment:
+      - ATLAS_URI=${ATLAS_URI}
+      - ATLAS_DATABASE=${ATLAS_DATABASE}
+      - ATLAS_COLLECTION=${ATLAS_COLLECTION}
+      - ATLAS_INDEX=${ATLAS_INDEX}
+      - TEMPORAL_DECAY_LAMBDA=${TEMPORAL_DECAY_LAMBDA}
+      - TOP_K=${TOP_K}
+    command: python -m evo_map_rag.app
+    restart: unless-stopped
+    networks:
+      - evo-rag-network
+
+networks:
+  evo-rag-network:
+    driver: bridge
